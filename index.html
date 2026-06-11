@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kills Agency — Llena tu agenda</title>
   <meta name="description" content="Agencia especializada en tatuaje. Meta Ads, creativos y cierre de ventas. Solo trabajamos con artistas y estudios de tatuaje.">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --lime: #AADD00;
+      --lime-dim: rgba(170, 221, 0, 0.12);
       --black: #000000;
       --white: #ffffff;
-      --gray: #999999;
-      --dark: #080808;
-      --line: #1f1f1f;
-      --muted: #777777;
-      --dim: #666666;
+      --gray: #888888;
+      --dark: #050505;
+      --line: #1a1a1a;
+      --muted: #666666;
+      --dim: #555555;
     }
 
     html { scroll-behavior: smooth; }
@@ -28,6 +28,18 @@
       background: var(--black);
       color: var(--white);
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
     }
 
     /* NAV */
@@ -35,87 +47,126 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 48px;
-      border-bottom: 0.5px solid var(--line);
+      padding: 22px 56px;
+      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      background: var(--black);
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       z-index: 100;
     }
 
     .logo {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
+      font-size: 22px;
       color: var(--lime);
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       text-decoration: none;
     }
 
     .nav-cta {
-      background: var(--lime);
-      color: var(--black);
+      background: transparent;
+      color: var(--lime);
       font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       padding: 10px 22px;
-      border: none;
+      border: 1px solid var(--lime);
       cursor: pointer;
       text-decoration: none;
-      display: inline-block;
-      transition: opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, color 0.2s;
     }
 
-    .nav-cta:hover { opacity: 0.85; }
+    .nav-cta:hover {
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    /* WA ICON SVG */
+    .wa-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
 
     /* HERO */
     .hero {
-      padding: 88px 48px 88px;
-      border-bottom: 0.5px solid var(--line);
+      padding: 80px 56px 96px;
+      border-bottom: 1px solid var(--line);
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
     }
 
-    .tag {
-      display: inline-block;
-      border: 0.5px solid var(--lime);
-      color: var(--lime);
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--lime);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-text {
       font-size: 11px;
       font-weight: 500;
-      padding: 5px 12px;
-      letter-spacing: 1px;
+      color: var(--muted);
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 36px;
     }
 
-    .hero-pre {
+    .hero-headline {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(48px, 8vw, 96px);
-      line-height: 0.95;
-      letter-spacing: 2px;
-      color: var(--white);
-      margin: 0;
+      font-size: clamp(64px, 11vw, 130px);
+      line-height: 0.93;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
     }
 
-    .hero-h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(48px, 8vw, 96px);
-      line-height: 0.95;
-      letter-spacing: 2px;
-      color: var(--lime);
-      margin: 0 0 36px;
+    .hero-headline .line-white { color: var(--white); display: block; }
+    .hero-headline .line-lime  { color: var(--lime); display: block; }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
     }
 
     .hero-sub {
-      font-size: 17px;
+      font-size: 16px;
       color: var(--gray);
-      max-width: 500px;
-      line-height: 1.75;
-      margin: 0 0 48px;
+      max-width: 420px;
+      line-height: 1.8;
     }
 
     .hero-sub strong {
       color: var(--white);
       font-weight: 500;
       display: block;
-      margin-top: 6px;
+      margin-top: 8px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
     }
 
     .cta-btn {
@@ -125,72 +176,150 @@
       background: var(--lime);
       color: var(--black);
       font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
-      padding: 16px 28px;
+      padding: 16px 30px;
       border: none;
       cursor: pointer;
       text-decoration: none;
-      transition: opacity 0.15s;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
     }
 
-    .cta-btn:hover { opacity: 0.85; }
-    .cta-btn i { font-size: 18px; }
-
-    /* PROBLEM */
-    .problem {
-      padding: 80px 48px;
-      border-bottom: 0.5px solid var(--line);
-      background: var(--dark);
+    .cta-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
     }
 
-    .section-label {
+    @media (prefers-reduced-motion: reduce) {
+      .cta-btn:hover { transform: none; }
+    }
+
+    .hero-cta-note {
       font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.5px;
+    }
+
+    /* TICKER */
+    .ticker-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      background: var(--dark);
+      padding: 13px 0;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 22s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; }
+    }
+
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      padding: 0 28px;
+      white-space: nowrap;
+    }
+
+    .ticker-item .sep {
+      color: var(--lime);
+      margin-left: 28px;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* SECTION COMMONS */
+    .section-label {
+      font-size: 10px;
       font-weight: 500;
       color: var(--lime);
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--lime);
+      opacity: 0.5;
     }
 
     .h2 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(28px, 4vw, 42px);
+      font-size: clamp(32px, 4.5vw, 52px);
       letter-spacing: 1px;
       color: var(--white);
-      margin: 0 0 36px;
-      line-height: 1.05;
+      line-height: 1.0;
+    }
+
+    /* PROBLEM */
+    .problem {
+      padding: 96px 56px;
+      border-bottom: 1px solid var(--line);
+      background: var(--dark);
+    }
+
+    .problem-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 40px;
     }
 
     .pains {
       display: flex;
       flex-direction: column;
-      gap: 1px;
-      background: #1a1a1a;
-      margin-bottom: 48px;
+      gap: 0;
+      border: 1px solid var(--line);
     }
 
     .pain {
-      background: var(--dark);
-      padding: 22px 28px;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: flex-start;
-      gap: 16px;
+      gap: 14px;
+      transition: background 0.2s;
     }
 
-    .pain-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--lime);
-      border-radius: 50%;
-      margin-top: 10px;
+    .pain:last-child { border-bottom: none; }
+
+    .pain:hover { background: rgba(170, 221, 0, 0.03); }
+
+    .pain-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12px;
+      color: var(--lime);
+      letter-spacing: 1px;
+      opacity: 0.6;
       flex-shrink: 0;
+      padding-top: 2px;
     }
 
     .pain-text {
-      font-size: 16px;
-      color: var(--gray);
-      line-height: 1.65;
+      font-size: 15px;
+      color: var(--dim);
+      line-height: 1.7;
     }
 
     .pain-text strong {
@@ -198,90 +327,140 @@
       font-weight: 500;
     }
 
-    .solution {
-      border-left: 2px solid var(--lime);
-      padding: 4px 0 4px 24px;
+    .solution-block {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
 
     .solution-pre {
-      font-size: 12px;
+      font-size: 10px;
       color: var(--lime);
-      letter-spacing: 1.5px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .solution-pre::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--lime);
     }
 
     .solution-text {
-      font-size: 19px;
+      font-size: 20px;
       color: var(--white);
       line-height: 1.65;
-      max-width: 600px;
+      font-weight: 400;
     }
 
-    .solution-text strong {
+    .solution-text em {
+      font-style: normal;
       color: var(--lime);
-      font-weight: 500;
+    }
+
+    .solution-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
     }
 
     /* SERVICES */
     .services {
-      padding: 80px 48px;
-      border-bottom: 0.5px solid var(--line);
+      padding: 96px 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 40px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 1px;
-      background: #1a1a1a;
-      margin-top: 8px;
+      background: var(--line);
     }
 
     .card {
       background: var(--black);
-      padding: 28px 24px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: default;
+    }
+
+    .card:hover {
+      border-top-color: var(--lime);
+      background: var(--dark);
     }
 
     .card-icon {
-      font-size: 22px;
-      color: var(--lime);
-      margin-bottom: 14px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--lime);
+      stroke-width: 1.5;
+      fill: none;
     }
 
     .card-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 20px;
+      font-size: 21px;
       color: var(--white);
       letter-spacing: 1px;
-      margin-bottom: 8px;
     }
 
     .card-desc {
       font-size: 14px;
       color: var(--muted);
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     /* OPTIONAL */
     .optional {
-      padding: 32px 48px;
-      border-bottom: 0.5px solid var(--line);
+      padding: 22px 56px;
+      border-bottom: 1px solid var(--line);
+      background: var(--dark);
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
     }
 
-    .optional-label {
-      font-size: 11px;
-      color: var(--lime);
-      letter-spacing: 1.5px;
+    .optional-badge {
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--black);
+      background: var(--muted);
+      letter-spacing: 2px;
       text-transform: uppercase;
+      padding: 4px 10px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .optional-text {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--dim);
+      line-height: 1.65;
     }
 
     .optional-text strong {
@@ -291,204 +470,340 @@
 
     /* WHY */
     .why {
-      padding: 80px 48px;
-      border-bottom: 0.5px solid var(--line);
+      padding: 96px 56px;
+      border-bottom: 1px solid var(--line);
       background: var(--dark);
     }
 
     .why-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px 40px;
-      margin-top: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      margin-top: 48px;
     }
+
+    .why-item {
+      background: var(--dark);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .why-item:hover { border-top-color: var(--lime); }
 
     .why-num {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 52px;
+      font-size: 72px;
       color: var(--lime);
       line-height: 1;
+      letter-spacing: -1px;
     }
 
     .why-label {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--white);
       font-weight: 500;
-      margin: 6px 0;
+      margin-top: 4px;
     }
 
     .why-desc {
       font-size: 13px;
       color: var(--dim);
-      line-height: 1.65;
+      line-height: 1.7;
+      margin-top: 2px;
     }
 
     /* CTA FINAL */
     .cta-section {
-      padding: 96px 48px;
+      padding: 120px 56px;
+    }
+
+    .cta-inner {
+      max-width: 640px;
+      margin: 0 auto;
       text-align: center;
+    }
+
+    .cta-pre {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--lime);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
     }
 
     .cta-h {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(36px, 5vw, 56px);
+      font-size: clamp(44px, 6vw, 72px);
       color: var(--white);
       letter-spacing: 2px;
-      margin-bottom: 14px;
-      line-height: 1;
+      margin-bottom: 16px;
+      line-height: 1.0;
     }
 
     .cta-h span { color: var(--lime); }
 
     .cta-sub {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--muted);
-      margin-bottom: 40px;
+      margin-bottom: 44px;
+      line-height: 1.7;
     }
 
-    /* FOOTER */
-    footer {
-      padding: 24px 48px;
-      border-top: 0.5px solid var(--line);
-      display: flex;
-      justify-content: space-between;
+    .cta-btn-lg {
+      display: inline-flex;
       align-items: center;
+      gap: 12px;
+      background: var(--lime);
+      color: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 20px 36px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    .footer-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 18px;
-      color: var(--lime);
-      letter-spacing: 2px;
+    .cta-btn-lg:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
     }
 
-    .footer-text {
+    @media (prefers-reduced-motion: reduce) {
+      .cta-btn-lg:hover { transform: none; }
+    }
+
+    .cta-footnote {
+      margin-top: 20px;
       font-size: 12px;
-      color: #444;
+      color: var(--dim);
     }
 
-    /* MOBILE */
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .problem-layout { grid-template-columns: 1fr; gap: 48px; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .services-header { flex-direction: column; align-items: flex-start; }
+    }
+
     @media (max-width: 640px) {
       nav { padding: 16px 24px; }
-      .hero { padding: 56px 24px; }
-      .problem, .services, .why, .cta-section { padding: 56px 24px; }
-      .optional { padding: 24px; flex-direction: column; align-items: flex-start; gap: 8px; }
-      footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
-      .why-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding: 56px 24px 72px; min-height: 100svh; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-cta-group { align-items: flex-start; }
+      .problem, .services, .why { padding: 64px 24px; }
+      .optional { padding: 18px 24px; flex-direction: column; align-items: flex-start; gap: 8px; }
+      .cta-section { padding: 80px 24px; }
+      .why-grid { grid-template-columns: 1fr; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <!-- NAV -->
   <nav>
     <a href="#" class="logo">Kills Agency</a>
-    <a href="https://wa.me/34645134365?text=Hola%21%20%C2%BFPod%C3%A9is%20ayudarme%20a%20conseguir%20m%C3%A1s%20clientes%3F" target="_blank" class="nav-cta">Habla con nosotros</a>
+    <a href="https://wa.me/34645134365?text=Hola%21%20%C2%BFPod%C3%A9is%20ayudarme%20a%20conseguir%20m%C3%A1s%20clientes%3F"
+       target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Habla con nosotros
+    </a>
   </nav>
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="tag">Agencia especializada en tatuaje · +15 años dentro del sector</div>
-    <p class="hero-pre">Deja de tatuar amigos y</p>
-    <h1 class="hero-h1">Llena tu agenda.</h1>
-    <p class="hero-sub">
-      Gestionamos tus Meta Ads, editamos tus creativos y te enseñamos a cerrar cada DM en una reserva real.
-      <strong>Solo trabajamos con artistas y estudios de tatuaje.</strong>
-    </p>
-    <a href="https://wa.me/34645134365?text=Hola%21%20%C2%BFPod%C3%A9is%20ayudarme%20a%20conseguir%20m%C3%A1s%20clientes%3F" target="_blank" class="cta-btn">
-      <i class="ti ti-brand-whatsapp"></i>
-      Habla con nosotros en WhatsApp
-    </a>
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      <span class="eyebrow-text">Agencia especializada en tatuaje &middot; +15 años dentro del sector</span>
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="line-white">Deja de tatuar amigos y</span>
+      <span class="line-lime">llena tu agenda.</span>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-sub">
+        Gestionamos tus Meta Ads, editamos tus creativos y te enseñamos a cerrar cada DM en una reserva real.
+        <strong>Solo trabajamos con artistas y estudios de tatuaje.</strong>
+      </p>
+      <div class="hero-cta-group">
+        <a href="https://wa.me/34645134365?text=Hola%21%20%C2%BFPod%C3%A9is%20ayudarme%20a%20conseguir%20m%C3%A1s%20clientes%3F"
+           target="_blank" rel="noopener noreferrer" class="cta-btn">
+          <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Habla con nosotros en WhatsApp
+        </a>
+        <span class="hero-cta-note">Sin compromiso &middot; Sin formularios</span>
+      </div>
+    </div>
   </section>
 
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">META ADS <span class="sep">&middot;</span></span>
+      <span class="ticker-item">CREATIVOS Y EDICIÓN <span class="sep">&middot;</span></span>
+      <span class="ticker-item">CIERRE DE VENTAS <span class="sep">&middot;</span></span>
+      <span class="ticker-item">SOLO TATUAJE <span class="sep">&middot;</span></span>
+      <span class="ticker-item">+15 AÑOS EN EL SECTOR <span class="sep">&middot;</span></span>
+      <span class="ticker-item">RESERVAS REALES <span class="sep">&middot;</span></span>
+      <span class="ticker-item">META ADS <span class="sep">&middot;</span></span>
+      <span class="ticker-item">CREATIVOS Y EDICIÓN <span class="sep">&middot;</span></span>
+      <span class="ticker-item">CIERRE DE VENTAS <span class="sep">&middot;</span></span>
+      <span class="ticker-item">SOLO TATUAJE <span class="sep">&middot;</span></span>
+      <span class="ticker-item">+15 AÑOS EN EL SECTOR <span class="sep">&middot;</span></span>
+      <span class="ticker-item">RESERVAS REALES <span class="sep">&middot;</span></span>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
   <section class="problem">
     <div class="section-label">¿Te suena esto?</div>
     <h2 class="h2">Subes contenido, consigues likes,<br>pero tu agenda no se llena.</h2>
-    <div class="pains">
-      <div class="pain">
-        <div class="pain-dot"></div>
-        <div class="pain-text">Llevas meses subiendo reels y fotos de tus piezas. <strong>El engagement está bien, pero las reservas no llegan.</strong></div>
+
+    <div class="problem-layout">
+      <div class="pains">
+        <div class="pain">
+          <span class="pain-num">01</span>
+          <p class="pain-text">Llevas meses subiendo reels y fotos de tus piezas. <strong>El engagement está bien, pero las reservas no llegan.</strong></p>
+        </div>
+        <div class="pain">
+          <span class="pain-num">02</span>
+          <p class="pain-text">Los DMs que recibes son de gente que pregunta el precio y desaparece. <strong>O peor — amigos pidiendo descuento.</strong></p>
+        </div>
+        <div class="pain">
+          <span class="pain-num">03</span>
+          <p class="pain-text">Sabes que tienes nivel. Sabes que tu trabajo merece más. <strong>Pero no sabes exactamente qué está fallando.</strong></p>
+        </div>
+        <div class="pain">
+          <span class="pain-num">04</span>
+          <p class="pain-text">El boca a boca ya no es suficiente y dependes de que alguien te recomiende. <strong>No tienes un sistema que trabaje por ti.</strong></p>
+        </div>
       </div>
-      <div class="pain">
-        <div class="pain-dot"></div>
-        <div class="pain-text">Los DMs que recibes son de gente que pregunta el precio y desaparece. <strong>O peor — amigos pidiendo descuento.</strong></div>
+
+      <div class="solution-block">
+        <div class="solution-pre">La solución</div>
+        <p class="solution-text">
+          En Kills Agency llevamos <em>más de 15 años dentro del tattoo.</em> Sabemos exactamente por qué tu contenido no convierte — y tenemos el sistema para cambiarlo.
+        </p>
+        <p class="solution-note">
+          Meta Ads, creativos que funcionan y un método de cierre que convierte cada DM en una reserva confirmada con señal. Sin teoría, sin rollos de agencia.
+        </p>
+        <a href="https://wa.me/34645134365?text=Hola%21%20%C2%BFPod%C3%A9is%20ayudarme%20a%20conseguir%20m%C3%A1s%20clientes%3F"
+           target="_blank" rel="noopener noreferrer" class="cta-btn" style="align-self:flex-start; margin-top:8px;">
+          <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Cuéntanos tu situación
+        </a>
       </div>
-      <div class="pain">
-        <div class="pain-dot"></div>
-        <div class="pain-text">Sabes que tienes nivel. Sabes que tu trabajo merece más. <strong>Pero no sabes exactamente qué está fallando.</strong></div>
-      </div>
-      <div class="pain">
-        <div class="pain-dot"></div>
-        <div class="pain-text">El boca a boca ya no es suficiente y dependes de que alguien te recomiende. <strong>No tienes un sistema que trabaje por ti.</strong></div>
-      </div>
-    </div>
-    <div class="solution">
-      <div class="solution-pre">La solución</div>
-      <p class="solution-text">En Kills Agency llevamos <strong>más de 15 años dentro del tattoo.</strong> Sabemos exactamente por qué tu contenido no convierte — y tenemos el sistema para cambiarlo. Meta Ads, creativos que funcionan y un método de cierre que convierte DMs en reservas reales con señal.</p>
     </div>
   </section>
 
+  <!-- SERVICES -->
   <section class="services">
-    <div class="section-label">Lo que incluye</div>
-    <h2 class="h2">Un sistema completo<br>para llenar tu agenda.</h2>
+    <div class="services-header">
+      <div>
+        <div class="section-label">Lo que incluye</div>
+        <h2 class="h2">Un sistema completo<br>para llenar tu agenda.</h2>
+      </div>
+    </div>
+
     <div class="grid">
+
       <div class="card">
-        <div class="card-icon"><i class="ti ti-ad-2"></i></div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
         <div class="card-title">Meta Ads gestionados</div>
         <p class="card-desc">Campaña, estructura y optimización continua. Tú a tatuar, nosotros a los números.</p>
       </div>
+
       <div class="card">
-        <div class="card-icon"><i class="ti ti-script"></i></div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
         <div class="card-title">Guiones ganadores</div>
         <p class="card-desc">Briefs para reels que convierten. Creativos que hablan el idioma de tu cliente ideal.</p>
       </div>
+
       <div class="card">
-        <div class="card-icon"><i class="ti ti-cut"></i></div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </div>
         <div class="card-title">Edición incluida</div>
         <p class="card-desc">Editamos los creativos. Sin coste aparte, sin esperas.</p>
       </div>
+
       <div class="card">
-        <div class="card-icon"><i class="ti ti-chart-bar"></i></div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
         <div class="card-title">Auditoría de cuenta</div>
         <p class="card-desc">Miramos qué está fallando y por qué. Sin filtros, con soluciones concretas.</p>
       </div>
+
       <div class="card">
-        <div class="card-icon"><i class="ti ti-camera"></i></div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
         <div class="card-title">Formación en foto y vídeo</div>
         <p class="card-desc">Te enseñamos a capturar tus piezas para que el algoritmo las distribuya.</p>
       </div>
+
       <div class="card">
-        <div class="card-icon"><i class="ti ti-message-circle"></i></div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
         <div class="card-title">Cierre de ventas</div>
         <p class="card-desc">Aprende a convertir cada DM en una reserva confirmada con señal.</p>
       </div>
+
     </div>
   </section>
 
-  <section class="optional">
-    <div class="optional-label">Opcional</div>
+  <!-- OPTIONAL -->
+  <div class="optional">
+    <span class="optional-badge">Opcional</span>
     <p class="optional-text"><strong>Grabación de contenido disponible</strong> como servicio adicional — presupuesto aparte según proyecto.</p>
-  </section>
+  </div>
 
+  <!-- WHY -->
   <section class="why">
     <div class="section-label">Por qué nosotros</div>
     <h2 class="h2">Estamos dentro.<br>Eso no se aprende fuera.</h2>
+
     <div class="why-grid">
-      <div>
+      <div class="why-item">
         <div class="why-num">+15</div>
         <div class="why-label">Años dentro del tattoo</div>
         <p class="why-desc">No estudiamos el sector para hacer marketing. Hacemos marketing porque llevamos más de 15 años dentro del sector.</p>
       </div>
-      <div>
+      <div class="why-item">
         <div class="why-num">100%</div>
         <div class="why-label">Especializados en tatuaje</div>
         <p class="why-desc">No somos una agencia que también lleva tatuadores. Solo trabajamos con artistas y estudios.</p>
       </div>
-      <div>
+      <div class="why-item">
         <div class="why-num">Real</div>
         <div class="why-label">Resultados medibles</div>
         <p class="why-desc">Nuestras campañas se miden en reservas y señales pagadas. No en likes ni en alcance.</p>
       </div>
-      <div>
+      <div class="why-item">
         <div class="why-num">0</div>
         <div class="why-label">Rollos de agencia</div>
         <p class="why-desc">Sin informes de 40 páginas ni jerga. Te decimos exactamente qué pasa y qué hacemos.</p>
@@ -496,19 +811,22 @@
     </div>
   </section>
 
+  <!-- CTA FINAL -->
   <section class="cta-section">
-    <h2 class="cta-h">¿Listo para llenar<br><span>tu agenda?</span></h2>
-    <p class="cta-sub">Cuéntanos tu situación. Sin compromiso, sin formularios.</p>
-    <a href="https://wa.me/34645134365?text=Hola%21%20%C2%BFPod%C3%A9is%20ayudarme%20a%20conseguir%20m%C3%A1s%20clientes%3F" target="_blank" class="cta-btn">
-      <i class="ti ti-brand-whatsapp"></i>
-      Habla con nosotros en WhatsApp
-    </button>
+    <div class="cta-inner">
+      <p class="cta-pre">Siguiente paso</p>
+      <h2 class="cta-h">¿Listo para llenar<br><span>tu agenda?</span></h2>
+      <p class="cta-sub">Cuéntanos tu situación. Sin compromiso, sin formularios.</p>
+      <a href="https://wa.me/34645134365?text=Hola%21%20%C2%BFPod%C3%A9is%20ayudarme%20a%20conseguir%20m%C3%A1s%20clientes%3F"
+         target="_blank" rel="noopener noreferrer" class="cta-btn-lg">
+        <svg class="wa-icon" style="width:20px;height:20px;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Habla con nosotros en WhatsApp
+      </a>
+      <p class="cta-footnote">© 2026 Kills Agency &middot; Mataró, Barcelona</p>
+    </div>
   </section>
-
-  <footer>
-    <div class="footer-logo">Kills Agency</div>
-    <div class="footer-text">© 2026 Kills Agency — Mataró, Barcelona</div>
-  </footer>
 
 </body>
 </html>
